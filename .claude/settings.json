@@ -1,0 +1,46 @@
+{
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '⚠ 即将 compact。请确认已执行 /checkpoint 将状态存入文件。'"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -f .agent/state.md ]; then echo '检测到 .agent/state.md，建议执行 /sprint 从断点恢复'; fi"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '提醒：如果上一个命令输出很长，考虑下次使用 /delegate 在子进程中执行'"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Write(.agent/**)",
+      "Edit(.agent/**)"
+    ]
+  }
+}
